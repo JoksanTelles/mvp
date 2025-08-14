@@ -4,6 +4,8 @@ from pydantic_settings import BaseSettings
 from .mw_tenant import TenantMiddleware
 from .theme import load_theme, theme_to_css
 from fastapi.middleware.cors import CORSMiddleware
+from .routers.public import router as public_router
+
 
 class Settings(BaseSettings):
     ALLOWED_HOSTS: str = ".localhost,localhost"
@@ -26,3 +28,5 @@ def health():
 def theme_css(request: Request):
     theme_cfg = load_theme(request.state.site_slug)
     return PlainTextResponse(theme_to_css(theme_cfg), media_type="text/css")
+
+app.include_router(public_router)
