@@ -1,0 +1,10 @@
+# Docker
+**/__pycache__/
+**/.pytest_cache/
+**/.mypy_cache/
+sites/
+themes/*.local.json
+# Node
+admin/node_modules/
+# Python
+api/.venv/
