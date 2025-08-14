@@ -11,17 +11,24 @@ env = Environment(
 
 router = APIRouter()
 
+def render_page(site: str, key: str) -> HTMLResponse:
+    page = PAGES.get(site, {}).get(key)
+    if not page:
+        return HTMLResponse("<h1>not found</h1>", status_code=404)
+    html_blocks = [REGISTRY[b["type"]](b["props"]) for b in page["sections"]]
+    tpl = env.get_template("layout.html")
+    return HTMLResponse(tpl.render(
+        title=page.get("title",""),
+        header="", content="\n".join(html_blocks),
+        footer=page.get("footer","")
+    ))
+
 @router.get("/", response_class=HTMLResponse)
 async def home(request: Request):
     site = getattr(request.state, "site_slug", "platform")
-    page = PAGES.get(site, {}).get("home")
-    if not page:
-        return HTMLResponse("<h1>site not found</h1>", status_code=404)
-    html_blocks = [REGISTRY[b["type"]](b["props"]) for b in page["sections"]]
-    tpl = env.get_template("layout.html")
-    return tpl.render(
-        title=page.get("title",""),
-        header="",
-        content="\n".join(html_blocks),
-        footer=page.get("footer","")
-    )
+    return render_page(site, "home")
+
+@router.get("/features/{slug}", response_class=HTMLResponse)
+async def features(request: Request, slug: str):
+    site = getattr(request.state, "site_slug", "platform")
+    return render_page(site, f"features:{slug}")
