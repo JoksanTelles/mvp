@@ -1,5 +1,8 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import PlainTextResponse
 from pydantic_settings import BaseSettings
+from .mw_tenant import TenantMiddleware
+from .theme import load_theme, theme_to_css
 from fastapi.middleware.cors import CORSMiddleware
 
 class Settings(BaseSettings):
@@ -13,6 +16,13 @@ origins = [f"http://{h.strip()}:8080" for h in settings.ALLOWED_HOSTS.split(",")
 app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=True,
                    allow_methods=["*"], allow_headers=["*"])
 
+app.add_middleware(TenantMiddleware)
+
 @app.get("/health")
 def health():
     return {"ok": True}
+
+@app.get("/theme.css")
+def theme_css(request: Request):
+    theme_cfg = load_theme(request.state.site_slug)
+    return PlainTextResponse(theme_to_css(theme_cfg), media_type="text/css")
