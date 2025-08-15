@@ -5,6 +5,7 @@ from .mw_tenant import TenantMiddleware
 from .theme import load_theme, theme_to_css
 from fastapi.middleware.cors import CORSMiddleware
 from .routers.public import router as public_router
+from .routers.auth import router as auth_router
 
 
 class Settings(BaseSettings):
@@ -30,3 +31,4 @@ def theme_css(request: Request):
     return PlainTextResponse(theme_to_css(theme_cfg), media_type="text/css")
 
 app.include_router(public_router)
+app.include_router(auth_router)

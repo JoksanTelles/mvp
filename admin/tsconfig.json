@@ -1,0 +1,22 @@
+{
+  // Visit https://aka.ms/tsconfig to read more about this file
+  "compilerOptions": {
+    // Environment Settings - see also https://aka.ms/tsconfig/module
+    "target": "ES2020",
+    "module": "ESNext",
+
+    // Module Resolution Settings
+    "types": ["vite/client"],
+    
+    // Recommended Options
+    "jsx": "react-jsx",
+    "strict": true,
+    "moduleResolution": "Bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+  },
+  "include": ["src"],
+  "exclude": ["dist"]
+}

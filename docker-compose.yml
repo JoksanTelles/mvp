@@ -37,8 +37,7 @@ services:
     volumes:
       - ./admin:/app
     environment:
-      - VITE_API_ORIGIN=http://localhost:${NGINX_PORT}
-      - BASE_URL=/admin/
+      - VITE_API_ORIGIN=http://admin.localhost:${NGINX_PORT}
     depends_on: [api]
 
   nginx:

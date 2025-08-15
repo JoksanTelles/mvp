@@ -4,7 +4,9 @@ PAGES = {
       "title": "Crea sitios con tu dominio",
       "sections": [
         {"type": "hero", "props": {
-            "title":"Crea sitios con tu dominio","subtitle":"Productos, páginas y cursos en minutos","ctaText":"Comenzar","ctaHref":"/admin/"
+            "title":"Crea sitios con tu dominio",
+            "subtitle":"Productos, páginas y cursos en minutos",
+            "ctaText":"Comenzar","ctaHref":"http://admin.localhost:8080"
         }},
         {"type": "grid-card", "props": {"items": [
           {"title":"Productos","text":"Vende sin fricción","href":"/features/products"},
@@ -23,7 +25,15 @@ PAGES = {
       ]}}],
       "footer":"© Platform"
     },
-    "features:pages":   {"title":"Páginas","sections":[{"type":"hero","props":{"title":"Crea páginas","subtitle":"Secciones reusables"}}],"footer":"© Platform"},
+    "features:pages":   {
+      "title":"Páginas","sections":[{
+        "type":"hero",
+        "props":{
+          "title":"Crea páginas",
+          "subtitle":"Secciones reusables"
+      }}],
+      "footer":"© Platform"
+    },
     "features:courses": {"title":"Cursos","sections":[{"type":"hero","props":{"title":"Publica cursos","subtitle":"Lecciones públicas"}}],"footer":"© Platform"}
   },
   "pagina-uno": {
